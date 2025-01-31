@@ -1,0 +1,847 @@
+# Issues Cerrados
+
+## #76: feat(api): implement payment endpoints and service refactoring
+**Creado:** 2025-01-31T19:55:01+00:00
+**Cerrado:** 2025-01-31T19:55:17+00:00
+
+**Milestone:** Contabilidad
+
+**Labels:** enhancement
+
+This comprehensive update enhances payment handling and improves code organization:
+
+- feat(controller): add new payment endpoints
+  * /pagos/{tipoPagoId}/{fecha} for payment listing
+  * /items/{tipoPagoId}/{fecha} for ledger items
+  * Update MercadoPago endpoint for consistency
+
+- refactor(service): migrate payment date handling
+  * Split TipoPagoFechaService into facade pattern
+  * Separate accrual and payment logic
+  * Improve dependency injection
+  * Enhance logging and error handling
+
+- chore(deps): update core dependencies
+  * Spring Boot to 3.4.2
+  * Kotlin to 2.1.10
+  * Update related dependencies
+
+- docs(api): add endpoint documentation
+  * Add detailed API documentation
+  * Include request/response examples
+  * Document new DTOs
+
+BREAKING CHANGES:
+- TipoPagoFechaService has been split into multiple services
+- Repository structure has been reorganized
+- Constructor-based dependency injection is now required
+
+Closes #75
+
+---
+
+## #75: Actualización de Endpoints de Pago y Refactorización de Servicios
+**Creado:** 2025-01-31T19:52:37+00:00
+**Cerrado:** 2025-01-31T19:52:47+00:00
+
+**Milestone:** Contabilidad
+
+**Labels:** documentation, enhancement
+
+## Descripción
+Se requiere actualizar los endpoints relacionados con pagos y realizar una refactorización de los servicios asociados para mejorar la organización y mantenibilidad del código.
+
+## Cambios Propuestos
+
+### Nuevos Endpoints
+- Agregar endpoint `/pagos/{tipoPagoId}/{fecha}` para obtener lista de pagos
+- Agregar endpoint `/items/{tipoPagoId}/{fecha}` para obtener items de asiento
+- Actualizar endpoint de MercadoPago para mejor consistencia
+
+### Refactorización de Servicios
+- Migrar `TipoPagoFechaService` a estructura facade
+- Separar lógica de acreditación y pago en servicios distintos
+- Implementar mejor manejo de logs y excepciones
+- Actualizar inyección de dependencias a constructor-based
+
+### Mejoras Técnicas
+- Implementar DTOs para respuestas de API
+- Mejorar manejo de fechas con OffsetDateTime
+- Optimizar consultas de base de datos
+- Agregar documentación de API
+
+## Tareas
+- [ ] Crear nuevos DTOs (PagoDto, ItemAsientoDto)
+- [ ] Implementar nuevos endpoints en PagoController
+- [ ] Refactorizar TipoPagoFechaService
+- [ ] Actualizar pruebas unitarias
+- [ ] Documentar nuevos endpoints
+- [ ] Actualizar dependencias de Spring Boot y Kotlin
+
+## Impacto Técnico
+- Actualización de Spring Boot a versión 3.4.2
+- Actualización de Kotlin a versión 2.1.10
+- Cambios en la estructura de repositorios y servicios
+- Mejoras en el manejo de logs y excepciones
+
+## Criterios de Aceptación
+- Los nuevos endpoints deben responder correctamente
+- Las pruebas unitarias deben pasar
+- La documentación debe estar actualizada
+- El código debe seguir las mejores prácticas de Clean Code
+- Los logs deben ser informativos y útiles para debugging
+
+
+
+
+---
+
+## #74: build(deps): bump spring-boot-starter-parent from 3.4.0 to 3.4.1
+**Creado:** 2024-12-28T20:33:19+00:00
+**Cerrado:** 2024-12-28T20:33:33+00:00
+
+Sin descripción
+
+---
+
+## #73: Actualización de Spring Boot a la versión 3.4.1
+**Creado:** 2024-12-28T20:31:49+00:00
+**Cerrado:** 2024-12-28T20:33:33+00:00
+
+## 📦 Actualización de Spring Boot a la versión 3.4.1
+
+### Descripción
+Actualización de la versión de Spring Boot de 3.4.0 a 3.4.1 en el archivo `pom.xml`.
+
+### Cambios realizados
+- Se modificó la versión del `spring-boot-starter-parent` de `3.4.0` a `3.4.1`
+
+### Motivación
+Mantener el proyecto actualizado con la última versión de Spring Boot para beneficiarnos de:
+- Correcciones de bugs
+- Mejoras de seguridad
+- Optimizaciones de rendimiento
+
+### Tipo de cambio
+- [x] Actualización de dependencia
+- [ ] Nueva funcionalidad
+- [ ] Corrección de bug
+- [ ] Documentación
+
+### Checklist
+- [ ] Ejecutar suite de tests
+- [ ] Verificar que la aplicación inicia correctamente
+- [ ] Revisar logs en busca de errores
+- [ ] Actualizar documentación si es necesario
+
+### Referencias
+- [Spring Boot 3.4.1 Release Notes](https://github.com/spring-projects/spring-boot/releases/tag/v3.4.1)
+
+---
+
+## #72: feat(pagos): mejorar búsqueda de pagos pendientes por fecha
+**Creado:** 2024-12-20T14:59:41+00:00
+**Cerrado:** 2024-12-20T14:59:54+00:00
+
+- Agrega nuevo método en repositorio para buscar pagos entre fechas
+- Modifica pendientesFactura para considerar todo el rango del día (00:00:00 a 23:59:59)
+
+---
+
+## #71: Add Date Range Query Method to IChequeraPagoRepository and Update ChequeraPagoService
+**Creado:** 2024-12-20T14:55:57+00:00
+**Cerrado:** 2024-12-20T14:59:55+00:00
+
+**Labels:** bug, enhancement
+
+### Issue Description
+We need to update the IChequeraPagoRepository and ChequeraPagoService to support querying payments within a date range. The following changes are required:
+
+**Changes to IChequeraPagoRepository**:
+- Added a new method `findAllByFechaBetweenAndTipoPagoIdGreaterThan` to query payments between two dates with a minimum `tipoPagoId` threshold.
+
+**Changes to ChequeraPagoService**:
+- Updated the `pendientesFactura` method to create a date range (from the start of the day to the end of the day) and use the new repository method to find payments within this range.
+
+#### Code Changes
+```java
+public interface IChequeraPagoRepository extends JpaRepository<ChequeraPago, Long> {
+    List<ChequeraPago> findAllByFechaBetweenAndTipoPagoIdGreaterThan(OffsetDateTime fechaInicio, OffsetDateTime fechaFin, Integer tipoPagoThreshold);
+}
+
+@Transactional
+public List<ChequeraPago> pendientesFactura(OffsetDateTime fechaPago, ChequeraCuotaService chequeraCuotaService) {
+    // Crear fecha inicio (00:00:00) y fecha fin (23:59:59.999999999)
+    OffsetDateTime fechaInicio = fechaPago.withHour(0).withMinute(0).withSecond(0).withNano(0);
+    OffsetDateTime fechaFin = fechaPago.withHour(23).withMinute(59).withSecond(59).withNano(999999999);
+
+    List<ChequeraPago> pagos = repository.findAllByFechaBetweenAndTipoPagoIdGreaterThan(fechaInicio, fechaFin, TIPO_PAGO_THRESHOLD);
+    processPagos(pagos, chequeraCuotaService);
+
+    List<Long> pagoIds = pagos.stream()
+        .map(ChequeraPago::getChequeraPagoId)
+        .collect(Collectors.toList());
+
+    Map<Long, FacturacionElectronica> electronicas = facturacionElectronicaService
+        .findAllByChequeraPagoIds(pagoIds)
+        .stream()
+        .collect(Collectors.toMap(
+            FacturacionElectronica::getChequeraPagoId,
+            Function.identity(),
+            (existing, replacement) -> existing
+        ));
+
+    return pagos.stream()
+        .filter(pago -> !electronicas.containsKey(pago.getChequeraPagoId()))
+        .filter(this::isValidChequeraPago)
+        .collect(Collectors.toList());
+}
+```
+
+### Steps to Implement
+1. Add the new method `findAllByFechaBetweenAndTipoPagoIdGreaterThan` to `IChequeraPagoRepository`.
+2. Update the `pendientesFactura` method in `ChequeraPagoService` to use the new repository method for querying payments within a date range.
+3. Test the changes to ensure the new functionality works as expected.
+
+---
+
+## #70: feat(chequera): add barcode support for checkbook sending
+**Creado:** 2024-12-13T11:27:12+00:00
+**Cerrado:** 2024-12-13T11:28:37+00:00
+
+- Add new parameter 'codigoBarras' to /sendChequera endpoint
+- Update MailChequeraService to handle barcode functionality
+- Modify related interfaces for consistency
+- Default value set to false for backward compatibility
+
+BREAKING CHANGE: sendChequera endpoint now requires additional parameter
+
+---
+
+## #69: # 📝 Issue: Agregar soporte para códigos de barras en el envío de chequeras
+**Creado:** 2024-12-13T11:23:27+00:00
+**Cerrado:** 2024-12-13T11:28:38+00:00
+
+**Labels:** bug, enhancement
+
+# 📝 Issue: Agregar soporte para códigos de barras en el envío de chequeras
+
+## 📋 Descripción
+Se requiere implementar la funcionalidad para manejar códigos de barras en el proceso de envío de chequeras. Este cambio afecta principalmente a los servicios de generación y envío de chequeras.
+
+## 🔄 Cambios Realizados
+- Agregado nuevo parámetro `codigoBarras` en el endpoint `/sendChequera`
+- Actualización del servicio `MailChequeraService` para soportar la nueva funcionalidad
+- Modificación de las interfaces y métodos relacionados para mantener la consistencia
+
+### 📁 Archivos Modificados
+- `ChequeraClient.java`
+- `ChequeraController.java`
+- `MailChequeraService.java`
+
+## ✅ Checklist de Implementación
+- [x] Actualización de la interfaz del cliente
+- [x] Modificación del controlador
+- [x] Actualización del servicio de correo
+- [x] Pruebas unitarias
+- [x] Documentación actualizada
+- [x] Pruebas de integración
+
+## 🔍 Detalles Técnicos
+
+```java
+@GetMapping("/sendChequera/{facultadId}/{tipoChequeraId}/{chequeraSerieId}/{alternativaId}/{copiaInformes}/{codigoBarras}")
+String sendChequera(
+@PathVariable Integer facultadId,
+@PathVariable Integer tipoChequeraId,
+@PathVariable Long chequeraSerieId,
+@PathVariable Integer alternativaId,
+@PathVariable Boolean copiaInformes,
+@PathVariable Boolean codigoBarras
+);
+```
+
+### Parámetros
+| Parámetro | Tipo | Descripción |
+|-----------|------|-------------|
+| facultadId | Integer | ID de la facultad |
+| tipoChequeraId | Integer | ID del tipo de chequera |
+| chequeraSerieId | Long | ID de la serie de chequera |
+| alternativaId | Integer | ID de la alternativa |
+| copiaInformes | Boolean | Indica si se incluyen copias de informes |
+| codigoBarras | Boolean | Nuevo parámetro para habilitar/deshabilitar códigos de barras |
+
+### Respuesta
+- Tipo: `String`
+- Formato: Mensaje de confirmación del envío
+- Ejemplo: `"Envío de Correo Ok!!"`
+
+### Manejo de Errores
+- Throws `MessagingException` en caso de error en el envío del correo
+- Los errores de validación retornan respuestas HTTP apropiadas
+
+## 🧪 Pruebas Sugeridas
+1. Verificar el envío de chequeras con códigos de barras habilitados
+2. Verificar el envío de chequeras con códigos de barras deshabilitados
+3. Validar la respuesta del servicio en ambos casos
+4. Comprobar la compatibilidad con el sistema de envío de correos existente
+
+## 📌 Notas Adicionales
+- Por defecto, el parámetro `codigoBarras` se establece en `false` para mantener compatibilidad con implementaciones existentes
+- Se requiere actualizar la documentación de la API
+
+## 🏷️ Labels
+- `enhancement`
+- `backend`
+- `service-update`
+- `needs-testing`
+
+---
+
+
+---
+
+## #68: Restringiendo la posilidad de registrar un pago duplicado de MP
+**Creado:** 2024-12-08T10:53:23+00:00
+**Cerrado:** 2024-12-08T10:53:30+00:00
+
+Sin descripción
+
+---
+
+## #67: Cambio del agregado de proveedor, se eliminó el proveedorId del prove…
+**Creado:** 2024-12-08T01:05:04+00:00
+**Cerrado:** 2024-12-08T01:05:11+00:00
+
+…edor nuevo y corrección de deleteComprobante de compras para evitar referencias cruzadas
+
+---
+
+## #66: Se agrega try a persona service en la generación de deuda
+**Creado:** 2024-12-06T11:05:14+00:00
+**Cerrado:** 2024-12-06T11:05:29+00:00
+
+Sin descripción
+
+---
+
+## #65: Agregado de ResponseStatusExcepcion a makeContext
+**Creado:** 2024-12-06T09:34:24+00:00
+**Cerrado:** 2024-12-06T09:34:31+00:00
+
+Sin descripción
+
+---
+
+## #64: Upgrading versions spring boot 3.4.0 - spring cloud 2024.0.0 - spring…
+**Creado:** 2024-12-06T07:49:47+00:00
+**Cerrado:** 2024-12-06T07:49:55+00:00
+
+…doc 2.7.0
+
+---
+
+## #63: La baja de una chequera no marcaba las cuotas en 0 y al verla el sist…
+**Creado:** 2024-12-03T16:26:23+00:00
+**Cerrado:** 2024-12-03T16:26:48+00:00
+
+…ema completa los importes, entonces ahora marca la baja de todas las cuotas, en 0 o no
+
+---
+
+## #62: Agregado del chequeo de todos los enlaces activos de MP
+**Creado:** 2024-12-02T08:49:45+00:00
+**Cerrado:** 2024-12-02T08:50:03+00:00
+
+Sin descripción
+
+---
+
+## #61: Upgrading versions
+**Creado:** 2024-12-01T16:43:43+00:00
+**Cerrado:** 2024-12-01T16:44:14+00:00
+
+Sin descripción
+
+---
+
+## #60: Cambios en la impresión del PDF y en la estructura del correo
+**Creado:** 2024-11-29T00:18:39+00:00
+**Cerrado:** 2024-11-29T00:18:46+00:00
+
+Sin descripción
+
+---
+
+## #59: Agregado de logs al build
+**Creado:** 2024-11-25T22:32:59+00:00
+**Cerrado:** 2024-11-25T22:33:08+00:00
+
+Sin descripción
+
+---
+
+## #58: Cambios para reutilizar el mismo enlace y evitar inconvenientes con p…
+**Creado:** 2024-11-23T17:31:45+00:00
+**Cerrado:** 2024-11-23T18:00:47+00:00
+
+…agos duplicados
+
+---
+
+## #57: Cambios para reutilizar el mismo enlace y evitar inconvenientes con p…
+**Creado:** 2024-11-23T16:57:34+00:00
+**Cerrado:** 2024-11-23T16:57:40+00:00
+
+…agos duplicados
+
+---
+
+## #56: Cambios para reutilizar el mismo enlace y evitar inconvenientes con p…
+**Creado:** 2024-11-23T15:56:13+00:00
+**Cerrado:** 2024-11-23T15:56:20+00:00
+
+…agos duplicados
+
+---
+
+## #55: Cambiado el JSON para devolver a tecnología
+**Creado:** 2024-11-21T22:45:18+00:00
+**Cerrado:** 2024-11-21T22:45:25+00:00
+
+Sin descripción
+
+---
+
+## #54: Processing Internal Payment
+**Creado:** 2024-11-14T23:23:33+00:00
+**Cerrado:** 2024-11-14T23:23:42+00:00
+
+Sin descripción
+
+---
+
+## #53: Processing Internal Payment
+**Creado:** 2024-11-14T22:47:07+00:00
+**Cerrado:** 2024-11-14T22:47:13+00:00
+
+Sin descripción
+
+---
+
+## #52: Cambio en update de MercadoPagoContext
+**Creado:** 2024-11-14T21:33:58+00:00
+**Cerrado:** 2024-11-14T21:34:05+00:00
+
+Sin descripción
+
+---
+
+## #51: Cambio en update de MercadoPagoContext
+**Creado:** 2024-11-14T21:20:39+00:00
+**Cerrado:** 2024-11-14T21:20:46+00:00
+
+Sin descripción
+
+---
+
+## #50: Upgrading versions
+**Creado:** 2024-11-14T00:06:00+00:00
+**Cerrado:** 2024-11-14T00:06:09+00:00
+
+Sin descripción
+
+---
+
+## #49: Agregado al contexto de MP de los campos de acreditación y status, má…
+**Creado:** 2024-11-11T18:10:11+00:00
+**Cerrado:** 2024-11-11T18:10:19+00:00
+
+…s el cambio de la fecha de vencimiento
+
+---
+
+## #48: Integración de los procesos de MercadoPago
+**Creado:** 2024-11-11T11:45:25+00:00
+**Cerrado:** 2024-11-11T11:45:32+00:00
+
+Sin descripción
+
+---
+
+## #47: Adaptando el core para MP
+**Creado:** 2024-11-10T16:34:26+00:00
+**Cerrado:** 2024-11-10T16:35:05+00:00
+
+Sin descripción
+
+---
+
+## #46: Mejorando el filtro de pagos pendientes de facturar
+**Creado:** 2024-11-08T20:55:06+00:00
+**Cerrado:** 2024-11-08T20:55:14+00:00
+
+Sin descripción
+
+---
+
+## #45: Upgrading versions
+**Creado:** 2024-10-29T09:44:11+00:00
+**Cerrado:** 2024-10-29T09:44:31+00:00
+
+Sin descripción
+
+---
+
+## #44: Upgrading versions
+**Creado:** 2024-10-02T09:03:24+00:00
+**Cerrado:** 2024-10-02T09:03:33+00:00
+
+Sin descripción
+
+---
+
+## #43: Sender Spoter Fixed
+**Creado:** 2024-09-16T20:15:45+00:00
+**Cerrado:** 2024-09-16T20:15:54+00:00
+
+Sin descripción
+
+---
+
+## #42: Asociacion Tipo Chequera Changed
+**Creado:** 2024-09-15T22:06:58+00:00
+**Cerrado:** 2024-09-15T22:07:05+00:00
+
+Sin descripción
+
+---
+
+## #41: Spoter changed
+**Creado:** 2024-09-12T08:40:49+00:00
+**Cerrado:** 2024-09-12T08:41:04+00:00
+
+Sin descripción
+
+---
+
+## #40: Configuration changed
+**Creado:** 2024-09-11T18:35:52+00:00
+**Cerrado:** 2024-09-11T18:36:04+00:00
+
+Sin descripción
+
+---
+
+## #39: Thining Dockerfile
+**Creado:** 2024-09-09T08:54:45+00:00
+**Cerrado:** 2024-09-09T08:54:55+00:00
+
+Sin descripción
+
+---
+
+## #38: Changing chequera controller to sender-service
+**Creado:** 2024-08-08T23:13:10+00:00
+**Cerrado:** 2024-08-08T23:13:18+00:00
+
+Sin descripción
+
+---
+
+## #37: Facturacion Electronica Log added
+**Creado:** 2024-08-05T09:11:19+00:00
+**Cerrado:** 2024-08-05T09:11:26+00:00
+
+Sin descripción
+
+---
+
+## #36: Endpoints to CuentaMovimiento added
+**Creado:** 2024-08-02T17:18:25+00:00
+**Cerrado:** 2024-08-02T17:18:34+00:00
+
+Sin descripción
+
+---
+
+## #35: Expanding period to make invoices
+**Creado:** 2024-07-28T18:50:37+00:00
+**Cerrado:** 2024-07-28T18:50:44+00:00
+
+Sin descripción
+
+---
+
+## #34: Implementando facturador
+**Creado:** 2024-07-28T14:41:14+00:00
+**Cerrado:** 2024-07-28T14:41:21+00:00
+
+Sin descripción
+
+---
+
+## #33: Pipeline improved
+**Creado:** 2024-07-27T16:08:34+00:00
+**Cerrado:** 2024-07-27T16:08:42+00:00
+
+Sin descripción
+
+---
+
+## #32: Upgrading versiones and moving to eureka
+**Creado:** 2024-07-22T00:01:25+00:00
+**Cerrado:** 2024-07-22T00:01:31+00:00
+
+Sin descripción
+
+---
+
+## #31: Deleting config server
+**Creado:** 2024-07-13T11:40:04+00:00
+**Cerrado:** 2024-07-13T11:40:11+00:00
+
+Sin descripción
+
+---
+
+## #30: Upgrade versions
+**Creado:** 2024-07-06T00:01:35+00:00
+**Cerrado:** 2024-07-06T00:01:43+00:00
+
+Sin descripción
+
+---
+
+## #29: Agregado de actualización de fecha de pago en proveedor pago
+**Creado:** 2024-06-14T07:52:54+00:00
+**Cerrado:** 2024-06-14T07:53:01+00:00
+
+Sin descripción
+
+---
+
+## #28: Listado de Facturas Pendientes, creo que este es el bueno
+**Creado:** 2024-06-14T07:36:39+00:00
+**Cerrado:** 2024-06-14T07:36:50+00:00
+
+Sin descripción
+
+---
+
+## #27: Agregado de cuenta de honorarios a dependencia
+**Creado:** 2024-06-12T23:49:53+00:00
+**Cerrado:** 2024-06-12T23:50:01+00:00
+
+Sin descripción
+
+---
+
+## #26: Corrección del listado de facturas pendientes
+**Creado:** 2024-06-08T12:13:57+00:00
+**Cerrado:** 2024-06-08T12:14:06+00:00
+
+Sin descripción
+
+---
+
+## #25: Cambio de listado de facturas pendientes a query nativo incluyendo la…
+**Creado:** 2024-06-05T23:53:23+00:00
+**Cerrado:** 2024-06-05T23:54:48+00:00
+
+…s fechas de los valores
+
+---
+
+## #24: Revisión de asignación de costos
+**Creado:** 2024-06-02T19:29:44+00:00
+**Cerrado:** 2024-06-02T19:29:50+00:00
+
+Sin descripción
+
+---
+
+## #23: agregado del proceso de cambio de fecha de asiento de asignacion de c…
+**Creado:** 2024-06-02T11:51:08+00:00
+**Cerrado:** 2024-06-02T11:51:14+00:00
+
+…ostos para todos
+
+---
+
+## #22: agregado del proceso de cambio de fecha de asiento de asignacion de c…
+**Creado:** 2024-06-01T15:07:58+00:00
+**Cerrado:** 2024-06-01T15:08:07+00:00
+
+…ostos
+
+---
+
+## #21: Agregado de facultad_grupo para la generación parcial de PMC
+**Creado:** 2024-05-28T09:32:11+00:00
+**Cerrado:** 2024-05-28T09:32:18+00:00
+
+Sin descripción
+
+---
+
+## #20: Chequera version added to printer
+**Creado:** 2024-05-27T20:14:13+00:00
+**Cerrado:** 2024-05-27T20:14:22+00:00
+
+Sin descripción
+
+---
+
+## #19: Sheet contratados added
+**Creado:** 2024-05-27T00:21:55+00:00
+**Cerrado:** 2024-05-27T00:22:40+00:00
+
+Sin descripción
+
+---
+
+## #18: Kotlin version changed
+**Creado:** 2024-05-26T19:47:46+00:00
+**Cerrado:** 2024-05-26T19:48:08+00:00
+
+Sin descripción
+
+---
+
+## #17: Spring Boot version changed and OP columns added
+**Creado:** 2024-05-23T16:18:16+00:00
+**Cerrado:** 2024-05-23T16:18:22+00:00
+
+Sin descripción
+
+---
+
+## #16: Columna Orden Pago Agregada al Mayor
+**Creado:** 2024-05-20T00:48:07+00:00
+**Cerrado:** 2024-05-20T00:48:15+00:00
+
+Sin descripción
+
+---
+
+## #15: Delete Orden Pago Fixed
+**Creado:** 2024-05-19T15:51:58+00:00
+**Cerrado:** 2024-05-19T15:52:08+00:00
+
+Sin descripción
+
+---
+
+## #14: Orden Pago anulation failed fixed
+**Creado:** 2024-05-17T09:28:53+00:00
+**Cerrado:** 2024-05-17T09:28:59+00:00
+
+Sin descripción
+
+---
+
+## #13: Chequeo de generacion de archivo PMC con sólo 2 alumnos
+**Creado:** 2024-05-04T21:11:47+00:00
+**Cerrado:** 2024-05-04T21:11:53+00:00
+
+Sin descripción
+
+---
+
+## #12: Generación de archivo PagoTIC ajustado
+**Creado:** 2024-04-18T07:39:13+00:00
+**Cerrado:** 2024-04-18T07:39:19+00:00
+
+Sin descripción
+
+---
+
+## #11: Haberes Service adapted
+**Creado:** 2024-04-14T14:40:01+00:00
+**Cerrado:** 2024-04-14T14:40:08+00:00
+
+Sin descripción
+
+---
+
+## #10: Update barras antes de mandar chequera
+**Creado:** 2024-04-06T18:34:26+00:00
+**Cerrado:** 2024-04-06T18:34:33+00:00
+
+Sin descripción
+
+---
+
+## #9: Comentando envío individual
+**Creado:** 2024-04-05T19:31:11+00:00
+**Cerrado:** 2024-04-05T19:31:18+00:00
+
+Sin descripción
+
+---
+
+## #8: Comentando envío individual
+**Creado:** 2024-04-05T18:47:56+00:00
+**Cerrado:** 2024-04-05T18:48:01+00:00
+
+Sin descripción
+
+---
+
+## #7: Comentando envío individual
+**Creado:** 2024-04-05T18:42:35+00:00
+**Cerrado:** 2024-04-05T18:42:41+00:00
+
+Sin descripción
+
+---
+
+## #6: Actualiza el código de barras antes de enviar la chequera
+**Creado:** 2024-04-05T18:13:10+00:00
+**Cerrado:** 2024-04-05T18:13:17+00:00
+
+Sin descripción
+
+---
+
+## #5: Agregado de envío de cuota individual
+**Creado:** 2024-04-04T23:33:51+00:00
+**Cerrado:** 2024-04-04T23:33:58+00:00
+
+Sin descripción
+
+---
+
+## #4: Configurando Eureka Client
+**Creado:** 2024-04-03T00:21:43+00:00
+**Cerrado:** 2024-04-03T00:21:49+00:00
+
+Sin descripción
+
+---
+
+## #3: service renamed to core-service
+**Creado:** 2024-03-31T11:33:13+00:00
+**Cerrado:** 2024-03-31T11:33:20+00:00
+
+Sin descripción
+
+---
+
+## #2: Fix Pre Medicina
+**Creado:** 2023-02-19T21:25:15+00:00
+**Cerrado:** 2023-02-19T21:25:34+00:00
+
+Sin descripción
+
+---
+
+## #1: Create maven.yml
+**Creado:** 2022-12-27T00:26:38+00:00
+**Cerrado:** 2022-12-27T00:26:43+00:00
+
+Sin descripción
+
+---
+

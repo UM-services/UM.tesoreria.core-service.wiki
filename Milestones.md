@@ -1,0 +1,16 @@
+# Milestones
+
+## Contabilidad
+**Estado:** open
+
+**Descripción:** Implementación de todo lo vinculado a la contabilidad
+
+---
+
+## Documentación
+**Estado:** open
+
+**Descripción:** Configuración de generación de documentación
+
+---
+
