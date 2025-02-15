@@ -1,5 +1,110 @@
 # Issues Cerrados
 
+## #80: feat(messaging): implement RabbitMQ message system for chequera proce…
+**Creado:** 2025-02-15T08:51:23+00:00
+**Cerrado:** 2025-02-15T08:51:42+00:00
+
+**Milestone:** Documentación
+
+**Labels:** documentation, enhancement
+
+…ssing
+
+This comprehensive update adds asynchronous messaging capabilities:
+
+- feat(config): add RabbitMQ configuration
+  * Create RabbitMQConfig class with queue definitions
+  * Configure transaction management
+  * Set up JSON message converter
+  * Enable persistent queues
+  * Add connection factory configuration
+
+- feat(dto): add message data transfer objects
+  * Create ChequeraMessageDto in Kotlin
+  * Add serialization support
+  * Implement message structure for chequera processing
+
+- chore(deps): add messaging dependencies
+  * Add spring-boot-starter-amqp
+  * Add spring-tx for transaction support
+  * Configure AMQP connection properties
+
+- docs(config): update configuration documentation
+  * Add RabbitMQ configuration to bootstrap.yml
+  * Document queue configuration
+  * Add messaging system documentation
+
+BREAKING CHANGES:
+- New RabbitMQ dependency required
+- Message processing now uses async queue system
+- Transaction management has been updated
+- Configuration requires RabbitMQ connection details
+
+Closes #79
+
+---
+
+## #79: Implementación de Sistema de Mensajería con RabbitMQ
+**Creado:** 2025-02-15T08:41:27+00:00
+**Cerrado:** 2025-02-15T08:51:44+00:00
+
+**Milestone:** Documentación
+
+**Labels:** documentation, enhancement
+
+# Implementación de Sistema de Mensajería con RabbitMQ
+
+## Descripción
+Se requiere implementar un sistema de mensajería asíncrona utilizando RabbitMQ para mejorar la comunicación entre servicios y el manejo de chequeras.
+
+## Cambios Propuestos
+
+### Configuración RabbitMQ
+- Agregar configuración de RabbitMQ en bootstrap.yml
+- Implementar clase de configuración RabbitMQConfig
+- Configurar colas y exchanges
+- Habilitar manejo de transacciones
+
+### Nuevas Dependencias
+- Agregar spring-boot-starter-amqp
+- Agregar spring-tx para manejo de transacciones
+- Configurar Jackson2JsonMessageConverter
+
+### DTOs y Modelos
+- Crear ChequeraMessageDto en Kotlin para mensajes
+- Implementar serializadores/deserializadores necesarios
+
+### Configuración de Cola
+- Implementar cola persistente 'chequera_queue'
+- Configurar manejo de errores y reintentos
+- Implementar transacciones distribuidas
+
+## Tareas
+- [ ] Configurar RabbitMQ en bootstrap.yml
+- [ ] Implementar RabbitMQConfig
+- [ ] Crear DTOs para mensajería
+- [ ] Configurar transacciones distribuidas
+- [ ] Implementar manejo de errores
+- [ ] Documentar nueva funcionalidad
+- [ ] Agregar pruebas unitarias
+
+## Impacto
+- Mejora en la comunicación entre servicios
+- Mayor confiabilidad en el procesamiento de chequeras
+- Mejor manejo de cargas de trabajo
+- Procesamiento asíncrono de operaciones
+
+## Labels
+- enhancement
+- feature
+- messaging
+- configuration
+
+## Milestone
+Q2 2024 Service Integration
+
+---
+
 ## #78: docs(project): enhance documentation and update project configuration
 **Creado:** 2025-02-12T00:01:32+00:00
 **Cerrado:** 2025-02-12T00:02:15+00:00
