@@ -1,5 +1,113 @@
 # Issues Cerrados
 
+## #84: perf(billing): optimize electronic billing processing with batch oper…
+**Creado:** 2025-02-15T21:02:38+00:00
+**Cerrado:** 2025-02-15T21:02:56+00:00
+
+**Milestone:** Facturación Electrónica
+
+**Labels:** enhancement
+
+…ations
+
+This comprehensive update improves billing processing efficiency:
+
+- feat(api): implement batch processing endpoint
+  * Replace /nextPendiente with /pendientes endpoint
+  * Update response to return up to 100 pending bills
+  * Optimize endpoint for batch operations
+  * Update API documentation
+
+- perf(repository): enhance billing queries
+  * Add findTop100ByEnviada method
+  * Optimize query performance for batch processing
+  * Maintain retry limit logic
+  * Improve query efficiency
+
+- refactor(service): update billing service layer
+  * Remove single bill processing
+  * Implement batch processing logic
+  * Enhance exception handling
+  * Improve service efficiency
+
+- test(billing): add batch processing tests
+  * Test batch retrieval functionality
+  * Verify retry limit behavior
+  * Test error scenarios
+  * Add performance benchmarks
+
+BREAKING CHANGES:
+- /nextPendiente endpoint has been removed
+- Single bill processing replaced with batch processing
+- Service layer API has been modified
+- Repository query structure updated
+
+Closes #83
+
+---
+
+## #83: Optimización del Procesamiento de Facturación Electrónica
+**Creado:** 2025-02-15T20:58:28+00:00
+**Cerrado:** 2025-02-15T21:02:57+00:00
+
+**Milestone:** Facturación Electrónica
+
+**Labels:** enhancement
+
+# Optimización del Procesamiento de Facturación Electrónica
+
+## Descripción
+Se requiere optimizar el procesamiento de facturación electrónica implementando un sistema de procesamiento por lotes para mejorar el rendimiento y la eficiencia del sistema.
+
+## Cambios Propuestos
+
+### Endpoint Updates
+- Reemplazar `/nextPendiente` con `/pendientes`
+- Modificar la respuesta para retornar hasta 100 facturas pendientes
+- Actualizar documentación de API
+
+### Repository Changes
+- Implementar nuevo método para obtener lotes de facturas
+- Optimizar consulta para procesamiento en batch
+- Mantener límite de reintentos en 3
+
+### Service Layer
+- Actualizar servicio para manejar lotes de facturas
+- Remover procesamiento individual obsoleto
+- Mejorar manejo de excepciones
+
+## Tareas
+- [ ] Actualizar FacturacionElectronicaController
+- [ ] Modificar IFacturacionElectronicaRepository
+- [ ] Actualizar FacturacionElectronicaService
+- [ ] Actualizar documentación de API
+- [ ] Implementar pruebas para nuevo endpoint
+- [ ] Verificar rendimiento con carga
+- [ ] Actualizar documentación técnica
+
+## Impacto
+- Mayor eficiencia en procesamiento de facturas
+- Reducción de llamadas a la API
+- Mejor utilización de recursos
+- Procesamiento más rápido de facturas pendientes
+
+## Consideraciones Técnicas
+- Mantener límite de 3 reintentos
+- Ordenamiento por ID de facturación
+- Procesamiento de lotes de 100 facturas
+- Compatibilidad con sistemas existentes
+
+## Labels
+- enhancement
+- performance
+- api
+- optimization
+
+## Milestone
+Facturación Electrónica
+
+---
+
 ## #82: feat(tx): implement distributed transaction management for JPA and Ra…
 **Creado:** 2025-02-15T13:57:44+00:00
 **Cerrado:** 2025-02-15T13:58:01+00:00
