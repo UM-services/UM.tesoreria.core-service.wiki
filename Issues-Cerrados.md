@@ -1,5 +1,110 @@
 # Issues Cerrados
 
+## #82: feat(tx): implement distributed transaction management for JPA and Ra…
+**Creado:** 2025-02-15T13:57:44+00:00
+**Cerrado:** 2025-02-15T13:58:01+00:00
+
+**Labels:** bug, enhancement
+
+…bbitMQ
+
+This comprehensive update implements robust transaction handling:
+
+- feat(config): add JPA transaction configuration
+  * Create JpaConfig class with primary transaction manager
+  * Configure EntityManagerFactory integration
+  * Set up primary JPA transaction manager
+  * Enable distributed transaction support
+
+- refactor(rabbitmq): update RabbitMQ transaction handling
+  * Rename RabbitMQ transaction manager bean
+  * Adjust transaction manager hierarchy
+  * Improve transaction synchronization
+  * Update connection factory configuration
+
+- docs(tx): add transaction management documentation
+  * Document transaction manager hierarchy
+  * Add distributed transaction examples
+  * Include rollback scenarios
+  * Document configuration requirements
+
+- test(tx): add transaction integration tests
+  * Test JPA transaction scenarios
+  * Test RabbitMQ transaction scenarios
+  * Test distributed transactions
+  * Add rollback test cases
+
+BREAKING CHANGES:
+- Transaction management has been reorganized
+- JPA is now the primary transaction manager
+- RabbitMQ transactions require explicit manager reference
+- Transaction configuration requires both JPA and RabbitMQ setup
+
+Closes #81
+
+---
+
+## #81: Configuración de Gestión de Transacciones JPA y RabbitMQ
+**Creado:** 2025-02-15T13:55:20+00:00
+**Cerrado:** 2025-02-15T13:58:02+00:00
+
+**Milestone:** Contabilidad
+
+**Labels:** bug, enhancement
+
+# Configuración de Gestión de Transacciones JPA y RabbitMQ
+
+## Descripción
+Se requiere implementar una configuración robusta de transacciones para manejar tanto las operaciones de base de datos (JPA) como las de mensajería (RabbitMQ), asegurando la integridad de los datos en operaciones distribuidas.
+
+## Cambios Propuestos
+
+### Configuración JPA
+- Implementar JpaConfig para manejar transacciones de base de datos
+- Configurar JpaTransactionManager como gestor principal de transacciones
+- Establecer bean primario para transacciones JPA
+
+### Configuración RabbitMQ
+- Ajustar RabbitMQConfig para coexistir con JPA
+- Nombrar explícitamente el gestor de transacciones de RabbitMQ
+- Configurar manejo de transacciones distribuidas
+
+### Gestión de Transacciones
+- Implementar jerarquía de transaction managers
+- Configurar prioridades de transacciones
+- Asegurar consistencia en operaciones distribuidas
+
+## Tareas
+- [ ] Crear clase JpaConfig
+- [ ] Configurar JpaTransactionManager primario
+- [ ] Ajustar RabbitTransactionManager
+- [ ] Documentar configuración de transacciones
+- [ ] Implementar pruebas de integración
+- [ ] Verificar manejo de errores en transacciones
+- [ ] Actualizar documentación técnica
+
+## Impacto
+- Mejor manejo de transacciones distribuidas
+- Mayor consistencia en operaciones de datos
+- Mejora en la integridad de datos
+- Claridad en la gestión de transacciones
+
+## Consideraciones Técnicas
+- Necesidad de mantener consistencia entre DB y mensajería
+- Manejo de rollbacks en operaciones distribuidas
+- Priorización de transacciones JPA
+
+## Labels
+- configuration
+- database
+- messaging
+- enhancement
+
+## Milestone
+Q2 2024 Infrastructure Improvements
+
+---
+
 ## #80: feat(messaging): implement RabbitMQ message system for chequera proce…
 **Creado:** 2025-02-15T08:51:23+00:00
 **Cerrado:** 2025-02-15T08:51:42+00:00
