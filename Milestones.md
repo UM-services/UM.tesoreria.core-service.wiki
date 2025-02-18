@@ -21,3 +21,10 @@
 
 ---
 
+## Medios de Pago
+**Estado:** open
+
+**Descripción:** Sin descripción
+
+---
+
