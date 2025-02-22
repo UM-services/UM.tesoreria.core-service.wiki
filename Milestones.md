@@ -28,3 +28,10 @@
 
 ---
 
+## Keep project dependencies updated
+**Estado:** open
+
+**Descripción:** Sin descripción
+
+---
+
