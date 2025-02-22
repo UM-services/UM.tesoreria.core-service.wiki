@@ -3,6 +3,8 @@
 ## #87: Actualización y Optimización del Sistema de Chequeras
 **Creado:** 2025-02-22T09:31:49+00:00
 
+**Milestone:** Chequeras
+
 **Labels:** documentation, enhancement
 
 # Actualización y Optimización del Sistema de Chequeras
