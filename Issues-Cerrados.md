@@ -1,5 +1,107 @@
 # Issues Cerrados
 
+## #90: perf(facturacion): optimize electronic billing processing
+**Creado:** 2025-02-24T10:18:12+00:00
+**Cerrado:** 2025-02-24T10:18:46+00:00
+
+**Milestone:** Facturación Electrónica
+
+**Labels:** enhancement
+
+This update enhances electronic billing performance:
+
+- perf(repository): improve database queries
+  * Rename IFacturacionElectronicaRepository to FacturacionElectronicaRepository
+  * Increase pending invoices fetch limit to 200
+  * Add DESC ordering for better prioritization
+  * Optimize query performance
+  * Improve method naming
+
+- refactor(service): update service layer
+  * Update repository references
+  * Adapt find100Pendientes method
+  * Maintain backward compatibility
+  * Enhance error handling
+  * Improve logging
+
+- test(facturacion): verify performance improvements
+  * Test increased batch size
+  * Verify DESC ordering
+  * Validate memory usage
+  * Check processing efficiency
+
+BREAKING CHANGES:
+- Repository interface renamed
+- Query result order changed to DESC
+- Batch size increased to 200
+
+Performance Improvements:
+- 2x increase in batch processing capacity
+- Better prioritization of recent invoices
+- Improved memory efficiency
+- Enhanced query performance
+
+Closes #89
+
+---
+
+## #89: Optimización del Sistema de Facturación Electrónica
+**Creado:** 2025-02-24T10:15:54+00:00
+**Cerrado:** 2025-02-24T10:18:48+00:00
+
+**Milestone:** Facturación Electrónica
+
+**Labels:** enhancement
+
+# Optimización del Sistema de Facturación Electrónica
+
+## Descripción
+Se requiere optimizar el sistema de facturación electrónica, mejorando la capacidad de procesamiento y la eficiencia en la recuperación de facturas pendientes.
+
+## Cambios Propuestos
+
+### Repositorio
+- Renombrar `IFacturacionElectronicaRepository` a `FacturacionElectronicaRepository`
+- Aumentar límite de búsqueda de facturas pendientes de 100 a 200
+- Optimizar orden de búsqueda (DESC) para priorizar facturas más recientes
+- Mejorar nomenclatura de métodos
+
+### Servicio
+- Actualizar referencias al repositorio
+- Adaptar método `find100Pendientes()` para reflejar nuevos límites
+- Mantener compatibilidad con sistemas existentes
+- Mejorar logging y trazabilidad
+
+## Tareas
+- [ ] Renombrar interfaz del repositorio
+- [ ] Actualizar método de búsqueda de pendientes
+- [ ] Actualizar servicio correspondiente
+- [ ] Verificar impacto en sistemas dependientes
+- [ ] Actualizar documentación
+- [ ] Realizar pruebas de rendimiento
+
+## Impacto
+- Mayor eficiencia en procesamiento de facturas
+- Mejor manejo de carga de trabajo
+- Optimización de recursos del sistema
+
+## Consideraciones Técnicas
+- Compatibilidad con sistemas existentes
+- Rendimiento de base de datos
+- Manejo de memoria
+- Procesamiento asíncrono
+
+## Labels
+- enhancement
+- optimization
+- database
+- performance
+
+## Milestone
+Q2 2024 Performance Improvements
+
+---
+
 ## #88: refactor(chequera): optimize checkbook system and improve code quality
 **Creado:** 2025-02-22T09:34:44+00:00
 **Cerrado:** 2025-02-22T09:37:16+00:00
