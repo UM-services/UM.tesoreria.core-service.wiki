@@ -1,5 +1,109 @@
 # Issues Cerrados
 
+## #92: fix(dates): improve checkbook last sent date handling
+**Creado:** 2025-02-24T11:49:56+00:00
+**Cerrado:** 2025-02-24T11:50:38+00:00
+
+**Milestone:** Chequeras
+
+**Labels:** bug, enhancement
+
+This update enhances date handling in the checkbook system:
+
+- fix(service): improve null handling in ChequeraSerieService
+  * Implement Optional for null safety
+  * Add proper null checks
+  * Improve timezone handling
+  * Fix potential NullPointerException
+  * Enhance date offset management
+
+- refactor(dates): optimize date processing
+  * Use Optional for safer null handling
+  * Improve timezone offset handling
+  * Enhance date transformation chain
+  * Add proper null safety checks
+  * Maintain timezone consistency
+
+- test(dates): verify date handling improvements
+  * Add null case tests
+  * Verify timezone handling
+  * Test Optional implementation
+  * Validate date transformations
+
+BREAKING CHANGES:
+- Changed date handling logic
+- Updated null handling approach
+- Modified timezone offset processing
+
+Safety Improvements:
+- Null-safe date handling
+- Proper Optional usage
+- Consistent timezone management
+- Enhanced error prevention
+
+Closes #91
+
+---
+
+## #91: Mejora en el Manejo de Fechas de Último Envío de Chequeras
+**Creado:** 2025-02-24T11:48:13+00:00
+**Cerrado:** 2025-02-24T11:50:40+00:00
+
+**Milestone:** Chequeras
+
+**Labels:** bug, enhancement
+
+# Mejora en el Manejo de Fechas de Último Envío de Chequeras
+
+## Descripción
+Se requiere mejorar el manejo de fechas de último envío en el servicio de chequeras, implementando un manejo más robusto de valores nulos y optimizando el procesamiento de fechas.
+
+## Problema Actual
+El código actual no maneja adecuadamente los casos donde no existe un último envío, lo que puede resultar en NullPointerException. Además, el manejo de zonas horarias no es óptimo.
+
+## Cambios Propuestos
+
+### Manejo de Nulos
+- Implementar Optional para el manejo de valores nulos
+- Mejorar la cadena de llamadas para evitar NullPointerException
+- Mantener consistencia en el retorno de fechas
+
+### Optimización de Fechas
+- Mejorar el ajuste de zona horaria
+- Implementar manejo más claro de offset horario
+- Mantener consistencia en el formato de fechas
+
+## Tareas
+- [ ] Refactorizar método findAllByPersonaLectivo
+- [ ] Implementar manejo de Optional
+- [ ] Mejorar manejo de zonas horarias
+- [ ] Agregar tests unitarios
+- [ ] Actualizar documentación
+- [ ] Verificar compatibilidad con sistemas existentes
+
+## Impacto
+- Mayor robustez en el manejo de fechas
+- Reducción de errores por valores nulos
+- Mejor mantenibilidad del código
+- Mayor claridad en el manejo de zonas horarias
+
+## Consideraciones Técnicas
+- Compatibilidad con Java 21
+- Manejo de OffsetDateTime
+- Procesamiento de Optional
+- Zonas horarias
+
+## Labels
+- enhancement
+- bugfix
+- refactoring
+- date-handling
+
+## Milestone
+Q2 2024 Code Quality Improvements
+
+---
+
 ## #90: perf(facturacion): optimize electronic billing processing
 **Creado:** 2025-02-24T10:18:12+00:00
 **Cerrado:** 2025-02-24T10:18:46+00:00
