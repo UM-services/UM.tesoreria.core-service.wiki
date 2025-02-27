@@ -1,5 +1,119 @@
 # Issues Cerrados
 
+## #96: feat(logging): enhance checkbook services logging system
+**Creado:** 2025-02-27T22:48:59+00:00
+**Cerrado:** 2025-02-27T22:49:29+00:00
+
+**Milestone:** Chequeras
+
+**Labels:** enhancement
+
+This update implements comprehensive logging improvements:
+
+- feat(logging): enhance MailChequeraService logging
+  * Add method entry logging
+  * Implement SpoterData logging
+  * Add lectivo process tracking
+  * Enhance operation response logging
+  * Improve flow traceability
+
+- feat(logging): improve SpoterService logging
+  * Add entity-specific logging methods
+  * Implement structured logging for:
+    - Persona entity
+    - Domicilio entity
+    - Legajo entity
+  * Add flow control logging
+  * Enhance operation tracking
+
+- refactor(logging): standardize logging format
+  * Implement JSON structured logging
+  * Add consistent log levels
+  * Improve error logging
+  * Enhance debug information
+  * Standardize log messages
+
+BREAKING CHANGES:
+- New logging structure
+- Enhanced log detail level
+- Modified log format
+
+Observability Improvements:
+- Better operation tracking
+- Enhanced debugging capability
+- Improved monitoring
+- Structured logging format
+- Detailed entity tracking
+
+Closes #95
+
+---
+
+## #95: Mejora del Sistema de Logging en Servicios de Chequeras
+**Creado:** 2025-02-27T22:46:57+00:00
+**Cerrado:** 2025-02-27T22:49:30+00:00
+
+**Milestone:** Chequeras
+
+**Labels:** documentation, enhancement
+
+# Mejora del Sistema de Logging en Servicios de Chequeras
+
+## Descripción
+Se requiere implementar un sistema de logging más detallado y estructurado en los servicios relacionados con el manejo de chequeras, específicamente en `MailChequeraService` y `SpoterService`.
+
+## Problema Actual
+El sistema actual carece de logging detallado en puntos críticos del proceso de generación y envío de chequeras, lo que dificulta el debugging y monitoreo de operaciones.
+
+## Cambios Propuestos
+
+### Mejoras en MailChequeraService
+- Agregar logging al inicio de métodos principales
+- Implementar logging de datos de Spoter
+- Mejorar tracking de proceso de lectivo
+- Agregar logging de respuestas de operaciones
+
+### Mejoras en SpoterService
+- Implementar logging detallado de entidades
+- Agregar métodos específicos de logging para:
+  * Persona
+  * Domicilio
+  * Legajo
+- Mejorar trazabilidad de operaciones
+- Agregar logging de control de flujo
+
+## Tareas
+- [ ] Implementar nuevos métodos de logging
+- [ ] Agregar puntos de logging estratégicos
+- [ ] Estandarizar formato de logs
+- [ ] Implementar logging estructurado
+- [ ] Agregar logging de excepciones
+- [ ] Documentar nuevos logs
+- [ ] Verificar impacto en performance
+
+## Impacto
+- Mejor trazabilidad de operaciones
+- Facilidad de debugging
+- Monitoreo mejorado
+- Detección temprana de problemas
+
+## Consideraciones Técnicas
+- Formato JSON para logs
+- Performance impact
+- Manejo de excepciones en logging
+- Niveles de logging apropiados
+
+## Labels
+- enhancement
+- logging
+- monitoring
+- debugging
+
+## Milestone
+Q2 2024 Observability Improvements
+
+---
+
 ## #94: fix(error-handling): improve checkbook last sent date error handling
 **Creado:** 2025-02-26T10:31:45+00:00
 **Cerrado:** 2025-02-26T10:32:19+00:00
