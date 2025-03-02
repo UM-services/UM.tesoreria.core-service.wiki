@@ -1,5 +1,115 @@
 # Issues Cerrados
 
+## #98: perf(query): optimize ChequeraSerie queries and enhance logging
+**Creado:** 2025-03-02T23:20:25+00:00
+**Cerrado:** 2025-03-02T23:20:53+00:00
+
+**Milestone:** Chequeras
+
+**Labels:** bug, enhancement
+
+This update improves query performance and logging:
+
+- perf(repository): optimize ChequeraSerie queries
+  * Refactor findFirst method to use dynamic Sort
+  * Add secondary sorting by chequeraSerieId
+  * Improve query readability
+  * Enhance query performance
+  * Implement flexible sorting
+
+- feat(logging): enhance debug information
+  * Add ChequeraSerie logging in critical operations
+  * Improve debug messages
+  * Standardize log format
+  * Add query result logging
+  * Enhance operation tracking
+
+- refactor(service): improve code structure
+  * Enhance method readability
+  * Optimize stream operations
+  * Improve error handling
+  * Add method documentation
+  * Standardize naming conventions
+
+BREAKING CHANGES:
+- Repository method signature changed
+- Query sorting behavior modified
+- Logging structure updated
+
+Performance Improvements:
+- More efficient queries
+- Better sorting flexibility
+- Enhanced logging
+- Improved traceability
+- Better debugging support
+
+Closes #97
+
+---
+
+## #97: Optimización de Consultas y Mejora de Logging en ChequeraSerie
+**Creado:** 2025-03-02T23:14:23+00:00
+**Cerrado:** 2025-03-02T23:20:54+00:00
+
+**Milestone:** Chequeras
+
+**Labels:** bug, enhancement
+
+# Optimización de Consultas y Mejora de Logging en ChequeraSerie
+
+## Descripción
+Se requiere optimizar las consultas de ChequeraSerie y mejorar el sistema de logging, especialmente en las operaciones de búsqueda y ordenamiento.
+
+## Problema Actual
+- La consulta de preuniversitario usa un método con ordenamiento fijo en el nombre
+- Falta logging en operaciones críticas
+- El ordenamiento no considera el chequeraSerieId como criterio secundario
+
+## Cambios Propuestos
+
+### Optimización de Consultas
+- Refactorizar método de búsqueda para usar Sort dinámico
+- Agregar ordenamiento secundario por chequeraSerieId
+- Mejorar legibilidad de consultas
+- Optimizar rendimiento de búsquedas
+
+### Mejoras en Logging
+- Agregar logging de ChequeraSerie en operaciones críticas
+- Mejorar mensajes de debug
+- Estandarizar formato de logs
+- Agregar logging de resultados de búsqueda
+
+## Tareas
+- [ ] Refactorizar método findFirstByPersonaIdAndDocumentoIdAndFacultadIdAndTipoChequeraIdIn
+- [ ] Implementar Sort dinámico
+- [ ] Agregar logging detallado
+- [ ] Mejorar mensajes de debug
+- [ ] Actualizar documentación
+- [ ] Verificar performance
+
+## Impacto
+- Mejor rendimiento en consultas
+- Mayor flexibilidad en ordenamiento
+- Mejor trazabilidad
+- Código más mantenible
+
+## Consideraciones Técnicas
+- Impacto en performance
+- Compatibilidad con JPA
+- Manejo de índices
+- Logging estructurado
+
+## Labels
+- enhancement
+- performance
+- database
+- logging
+
+## Milestone
+Q2 2024 Performance Improvements
+
+---
+
 ## #96: feat(logging): enhance checkbook services logging system
 **Creado:** 2025-02-27T22:48:59+00:00
 **Cerrado:** 2025-02-27T22:49:29+00:00
