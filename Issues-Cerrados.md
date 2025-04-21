@@ -1,5 +1,59 @@
 # Issues Cerrados
 
+## #114: fix(api): remove geograficaId parameter from lectivo endpoint
+**Creado:** 2025-04-21T17:29:45+00:00
+**Cerrado:** 2025-04-21T17:30:10+00:00
+
+**Milestone:** Chequeras
+
+**Labels:** enhancement
+
+BREAKING CHANGE: The geograficaId parameter has been removed from the /lectivo/{facultadId}/{lectivoId} endpoint. This is a breaking change that requires clients to update their API calls.
+
+- Removed geograficaId parameter from endpoint
+
+- Updated repository and service methods
+
+- Removed unused methods
+
+- Updated documentation
+
+Closes #1
+
+---
+
+## #113: Eliminación de parámetro geograficaId en endpoint de ChequeraSerie
+**Creado:** 2025-04-21T17:27:30+00:00
+**Cerrado:** 2025-04-21T17:30:11+00:00
+
+**Milestone:** Chequeras
+
+**Labels:** enhancement
+
+# Breaking Change: Eliminación de parámetro geograficaId en endpoint de ChequeraSerie
+
+## Descripción
+Se ha eliminado el parámetro `geograficaId` del endpoint `/lectivo/{facultadId}/{lectivoId}` en el controlador `ChequeraSerieController`. Este cambio afecta a todos los clientes que consumen este endpoint.
+
+## Cambios realizados
+- Eliminado parámetro `geograficaId` del endpoint `/lectivo/{facultadId}/{lectivoId}`
+- Modificado método de búsqueda para usar `findAllByLectivoIdAndFacultadId`
+- Eliminado método `findAllByFacultadIdAndGeograficaIdAndLectivoId` del repositorio
+- Eliminado método `findAllByLectivo` del servicio
+
+## Impacto
+- Los clientes existentes que envían el parámetro `geograficaId` fallarán
+- Necesario actualizar la documentación de la API
+- Requiere actualización de los sistemas que consumen este endpoint
+
+## Acciones requeridas
+1. Actualizar la documentación de la API
+2. Notificar a los equipos que consumen este endpoint
+3. Considerar implementar un período de deprecación
+4. Actualizar los sistemas cliente para eliminar el envío del parámetro `geograficaId`
+
+---
+
 ## #112: refactor: rename DTOs and improve services - Rename all DTO classes t…
 **Creado:** 2025-04-21T00:01:21+00:00
 **Cerrado:** 2025-04-21T00:01:49+00:00
