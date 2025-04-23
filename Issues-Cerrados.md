@@ -1,5 +1,25 @@
 # Issues Cerrados
 
+## #117: feat(api): actualización de endpoints y documentación
+**Creado:** 2025-04-23T11:01:22+00:00
+**Cerrado:** 2025-04-23T11:01:50+00:00
+
+**Milestone:** Facturación Electrónica
+
+**Labels:** enhancement
+
+- Agregada ruta alternativa /api/tesoreria/core/tool para validación de correo
+
+- Mejorada inyección de dependencias en ToolController
+
+- Renombrado método mailvalidate a mailValidate
+
+- Actualizada documentación en README y CHANGELOG
+
+closes #115
+
+---
+
 ## #116: fix: cierra issue #115 - Actualización de documentación y optimizació…
 **Creado:** 2025-04-22T23:53:36+00:00
 **Cerrado:** 2025-04-22T23:54:16+00:00
