@@ -1,5 +1,29 @@
 # Issues Cerrados
 
+## #133: fix emailPagador
+**Creado:** 2025-05-29T23:59:44+00:00
+**Cerrado:** 2025-05-30T00:00:10+00:00
+
+**Milestone:** Chequeras
+
+**Labels:** bug
+
+Sin descripción
+
+---
+
+## #132: Cambio emailPagador inicial
+**Creado:** 2025-05-29T23:56:42+00:00
+**Cerrado:** 2025-05-30T00:00:11+00:00
+
+**Milestone:** Chequeras
+
+**Labels:** bug
+
+Sin descripción
+
+---
+
 ## #131: chore(cleanup): remove obsolete files and improve SpoterService
 **Creado:** 2025-05-29T23:35:16+00:00
 **Cerrado:** 2025-05-29T23:35:54+00:00
