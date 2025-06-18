@@ -3,6 +3,8 @@
 ## #140: Refactoring de repositorios y optimización de rendimiento
 **Creado:** 2025-06-18T00:15:42+00:00
 
+**Milestone:** Contratos
+
 **Labels:** documentation, performance, refactoring
 
 # Refactoring de repositorios y optimización de rendimiento
