@@ -1,5 +1,138 @@
 # Issues Cerrados
 
+## #143: feat(controllers): Add new UsuarioChequeraFacultadController and refactor existing controllers
+**Creado:** 2025-06-23T08:44:34+00:00
+**Cerrado:** 2025-06-23T08:47:40+00:00
+
+**Milestone:** Chequeras
+
+**Labels:** documentation, enhancement
+
+# feat(controllers): Add new UsuarioChequeraFacultadController and refactor existing controllers
+
+## Descripción
+
+Este PR incluye la adición de un nuevo controlador y refactoring de controladores existentes para mejorar la estructura del código y seguir mejores prácticas de Spring Boot.
+
+## Cambios Verificables
+
+### Nuevo Controlador Agregado
+- **UsuarioChequeraFacultadController.java** - Nuevo controlador con 28 líneas de código
+  - Ubicación: `src/main/java/um/tesoreria/core/controller/UsuarioChequeraFacultadController.java`
+
+### Controladores Refactorizados
+- **UsuarioController.java** - Refactoring principal (29 líneas modificadas)
+  - Eliminación de anotación `@Autowired`
+  - Mejora en inyección de dependencias por constructor
+- **PersonaController.java** - Refactoring menor (12 líneas modificadas)
+- **ChequeraCuotaController.java** - Refactoring menor (6 líneas modificadas)
+- **ProveedorArticuloController.java** - Refactoring menor (4 líneas modificadas)
+
+### Controladores Facade Actualizados
+- **ChequeraController.java** - Actualización menor (5 líneas modificadas)
+- **CostoController.java** - Actualización menor (8 líneas modificadas)
+
+### Controladores View Actualizados
+- **PlantillaArancelController.java** - Actualización menor (10 líneas modificadas)
+
+### Controladores DTO Actualizados
+- **CostoParameterController.java** - Actualización menor (6 líneas modificadas)
+
+### Modelo Kotlin Actualizado
+- **Facultad.kt** - Refactoring menor (2 líneas eliminadas)
+
+### Documentación Actualizada
+- **CHANGELOG.md** - Actualización de documentación (27 líneas modificadas)
+- **README.md** - Actualización de documentación (5 líneas modificadas)
+
+## Estadísticas del PR
+- **Archivos modificados**: 12 archivos
+- **Líneas agregadas**: 503 inserciones
+- **Líneas eliminadas**: 184 eliminaciones
+- **Archivos nuevos**: 1 (UsuarioChequeraFacultadController.java)
+
+## Commits Incluidos
+- `d2e336c` - feat(controllers): add new UsuarioChequeraFacultadController and refactor existing controllers
+
+## Información No Verificable
+- **Razones específicas para los cambios**: No documentadas en los commits
+- **Impactos en rendimiento**: No medidos ni documentados
+- **Prioridades**: No especificadas en los commits
+- **Fechas de implementación**: Solo se puede verificar la fecha del commit
+
+## Tipo de Cambio
+- [x] Nueva funcionalidad (feat)
+- [x] Refactoring de código existente
+- [x] Actualización de documentación
+
+## Labels Sugeridos
+- `enhancement` - Nueva funcionalidad
+- `refactor` - Refactoring de código
+- `documentation` - Actualización de documentación
+
+## Notas Adicionales
+Este PR se basa únicamente en información verificable del repositorio local. Cualquier información adicional requeriría consulta con el equipo de desarrollo o documentación externa. 
+
+---
+
+## #142: Refactoring de Controladores y Optimización de Imports
+**Creado:** 2025-06-23T07:54:28+00:00
+**Cerrado:** 2025-06-23T08:47:41+00:00
+
+**Milestone:** Chequeras
+
+**Labels:** documentation, enhancement
+
+# Refactoring de Controladores y Optimización de Imports
+
+## Descripción
+
+Se han realizado cambios de refactoring en los controladores del servicio core de tesorería para mejorar la calidad del código y optimizar las importaciones.
+
+## Cambios Específicos Verificados
+
+### Archivos Modificados (basado en git diff y git show)
+
+1. **CHANGELOG.md** - Actualización de documentación
+2. **README.md** - Actualización de documentación  
+3. **CursoCargoContratadoController.java** - Refactoring de mapeos
+4. **ContratoToolController.java** - Limpieza de imports
+5. **ContratoToolService.java** - Agregado imports de Jackson
+
+### Detalles de los Cambios (basado en commit 3d6fd9d)
+
+- **Eliminación de mapeos hardcodeados**: Se removió el path hardcodeado "/cursocargocontratado" del CursoCargoContratadoController
+- **Limpieza de imports**: Se eliminó la anotación `@Auto` no utilizada en ContratoToolController
+- **Agregado imports de Jackson**: Se agregaron imports necesarios en ContratoToolService para procesamiento JSON
+- **Actualización de documentación**: Se actualizaron CHANGELOG.md y README.md con los cambios recientes
+
+## Commits Relacionados
+
+- `447b4b2` - Merge pull request #141: Refactoring de repositorios y optimización de rendimiento
+- `3d6fd9d` - refactor(controllers): remove hardcoded request mappings and optimize imports
+
+## Información No Verificable
+
+- **Fechas de implementación**: Solo se puede verificar la fecha del commit (17 de junio 2025)
+- **Razones para los cambios**: No se especifican en los commits
+- **Impactos en rendimiento**: No se documentan impactos específicos
+- **Prioridades**: No se especifican prioridades en los commits
+
+## Labels Sugeridos
+
+- `enhancement` - Mejoras en el código
+- `documentation` - Actualización de documentación
+
+## Milestone
+
+No se puede determinar si hay un milestone aplicable basado únicamente en la información del repositorio local.
+
+## Notas Adicionales
+
+Esta issue se basa únicamente en información verificable del repositorio local. Cualquier información adicional requeriría consulta con el equipo de desarrollo o documentación externa. 
+
+---
+
 ## #141: refactor(controllers): remove hardcoded request mappings and optimize…
 **Creado:** 2025-06-18T00:25:22+00:00
 **Cerrado:** 2025-06-18T00:26:12+00:00
